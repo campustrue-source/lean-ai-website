@@ -154,10 +154,10 @@
         }
 
         .hero-heading {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(1.9rem, 4.5vw, 3.2rem);
             font-weight: 900;
             color: #ffffff;
-            line-height: 1.2;
+            line-height: 1.25;
             letter-spacing: -0.03em;
             margin-bottom: 1.5rem;
             opacity: 0;
@@ -367,15 +367,13 @@
 
         /* 포트폴리오 섹션 - 새로운 수평 캐러셀 디자인 */
         .portfolio-section-new {
-            display: flex;
-            gap: 4rem;
-            align-items: center;
             margin-bottom: 8rem;
         }
 
         .portfolio-intro {
-            flex: 0 0 400px;
-            min-width: 400px;
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
         }
 
         .portfolio-main-title {
@@ -419,43 +417,40 @@
         }
 
         .portfolio-carousel-wrapper {
-            flex: 1;
+            width: 100%;
             overflow: hidden;
             position: relative;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
         }
 
         .portfolio-carousel {
             display: flex;
-            gap: 2rem;
-            overflow-x: auto;
-            scroll-behavior: smooth;
+            width: max-content;
             padding: 1rem 0;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(6, 39, 158, 0.3) transparent;
+            animation: portfolio-auto-scroll 45s linear infinite;
+            will-change: transform;
         }
 
-        .portfolio-carousel::-webkit-scrollbar {
-            height: 8px;
+        .portfolio-carousel-wrapper:hover .portfolio-carousel {
+            animation-play-state: paused;
         }
 
-        .portfolio-carousel::-webkit-scrollbar-track {
-            background: transparent;
-            margin: 0 1rem;
+        @keyframes portfolio-auto-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
         }
 
-        .portfolio-carousel::-webkit-scrollbar-thumb {
-            background: rgba(6, 39, 158, 0.3);
-            border-radius: 10px;
-        }
-
-        .portfolio-carousel::-webkit-scrollbar-thumb:hover {
-            background: rgba(6, 39, 158, 0.5);
+        @media (prefers-reduced-motion: reduce) {
+            .portfolio-carousel {
+                animation: none;
+            }
         }
 
         .portfolio-card {
-            flex: 0 0 400px;
-            width: 400px;
+            flex: 0 0 480px;
+            width: 480px;
+            margin-right: 2rem;
             background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
             border-radius: 24px;
             overflow: hidden;
@@ -594,7 +589,7 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            min-height: 380px;
+            min-height: 320px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -615,7 +610,6 @@
 
         .problem-card:hover .problem-title {
             color: #ffffff;
-            font-size: 1.4rem;
         }
 
         .problem-card:hover .problem-desc {
@@ -631,18 +625,18 @@
         }
 
         .problem-icon {
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
             line-height: 1;
             transition: all 0.5s ease;
         }
 
         .problem-title {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 800;
             color: #1a1a1a;
-            margin-bottom: 1.2rem;
-            line-height: 1.4;
+            margin-bottom: 0;
+            line-height: 1.45;
             letter-spacing: -0.02em;
             transition: all 0.4s ease;
         }
@@ -707,6 +701,53 @@
             text-align: center;
             max-width: 700px;
             margin: 0 auto 4rem;
+        }
+
+        .solutions-points {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 760px;
+            margin: 4rem auto 0;
+        }
+
+        .solution-point {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 100%);
+            border: 2px solid rgba(6, 39, 158, 0.1);
+            border-radius: 0;
+            padding: 1.75rem 2.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .solution-point:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(6, 39, 158, 0.12);
+        }
+
+        .solution-point-num {
+            flex: 0 0 auto;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #06279E;
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-radius: 0;
+        }
+
+        .solution-point-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.55;
+            letter-spacing: -0.02em;
+            margin: 0;
         }
 
         .solutions-container {
@@ -1111,9 +1152,9 @@
 
         .process-container {
             display: flex;
-            align-items: center;
+            align-items: stretch;
             justify-content: center;
-            gap: 1rem;
+            gap: 0.8rem;
             max-width: 1600px;
             margin: 4rem auto 0;
             flex-wrap: wrap;
@@ -1121,16 +1162,20 @@
 
         .process-step {
             background: #ffffff;
-            padding: 2.5rem 2rem;
+            padding: 2rem 1.5rem;
             border-radius: 20px;
             text-align: center;
             flex: 1;
-            min-width: 220px;
-            max-width: 240px;
+            min-width: 200px;
+            max-width: 220px;
+            min-height: 320px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .process-step:hover {
@@ -1165,7 +1210,7 @@
         }
 
         .step-title {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 800;
             color: #1a1a1a;
             margin-bottom: 1rem;
@@ -1173,10 +1218,11 @@
         }
 
         .step-desc {
-            font-size: 0.95rem;
-            line-height: 1.6;
+            font-size: 0.9rem;
+            line-height: 1.5;
             color: #555;
             margin-bottom: 1.5rem;
+            flex-grow: 1;
         }
 
         .process-step.highlighted .step-desc {
@@ -1218,10 +1264,12 @@
         }
 
         .process-arrow {
-            font-size: 2rem;
+            font-size: 1.8rem;
             color: #06279E;
             font-weight: 700;
             flex-shrink: 0;
+            display: flex;
+            align-items: center;
         }
 
         .process-cta {
@@ -1592,6 +1640,17 @@
             margin-bottom: 0.5rem;
         }
 
+        .footer-text a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-text a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
         .social-links {
             display: flex;
             gap: 1.5rem;
@@ -1627,24 +1686,28 @@
                 gap: 2rem !important;
             }
 
-            .portfolio-section-new {
-                flex-direction: column;
-                gap: 3rem;
-            }
-
-            .portfolio-intro {
-                flex: none;
-                min-width: 100%;
-            }
-
             .portfolio-card {
-                flex: 0 0 350px;
-                width: 350px;
+                flex: 0 0 420px;
+                width: 420px;
             }
 
             .solution-card {
                 flex: 0 0 380px;
                 width: 380px;
+            }
+
+            .process-container {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+
+            .process-step {
+                min-width: 180px;
+                max-width: 200px;
+            }
+
+            .process-arrow {
+                display: none;
             }
 
             .partners-grid-compact {
@@ -1660,6 +1723,11 @@
 
         /* 반응형 - 모바일 */
         @media (max-width: 600px) {
+            /* 모바일에서는 문장형 강제 줄바꿈을 해제해 자연스럽게 흐르도록 */
+            br.m-flow {
+                display: none;
+            }
+
             /* 헤더 및 네비게이션 */
             header {
                 padding: 1rem 5vw;
@@ -1715,8 +1783,8 @@
             }
 
             .hero-heading {
-                font-size: 2rem !important;
-                line-height: 1.3;
+                font-size: 1.5rem !important;
+                line-height: 1.35;
             }
 
             .hero-subheading {
@@ -1774,16 +1842,6 @@
             }
 
             /* 포트폴리오 섹션 */
-            .portfolio-section-new {
-                flex-direction: column;
-                gap: 2.5rem;
-            }
-
-            .portfolio-intro {
-                flex: none;
-                min-width: 100%;
-            }
-
             .portfolio-main-title {
                 font-size: 2rem !important;
             }
@@ -1797,25 +1855,29 @@
             }
 
             .portfolio-card {
-                flex: 0 0 280px;
-                width: 280px;
+                flex: 0 0 320px;
+                width: 320px;
             }
 
             .portfolio-image {
-                height: 180px;
-                padding: 1.5rem;
+                height: 200px;
+                padding: 2rem;
             }
 
             .portfolio-content {
-                padding: 1.5rem;
+                padding: 2rem;
             }
 
             .portfolio-title {
-                font-size: 1.3rem !important;
+                font-size: 1.4rem !important;
             }
 
             .portfolio-desc {
-                font-size: 0.95rem !important;
+                font-size: 1rem !important;
+            }
+
+            .portfolio-cta-bottom {
+                margin-top: 2rem;
             }
 
             /* 문제점 섹션 */
@@ -1861,6 +1923,26 @@
                 gap: 1.2rem;
                 margin-top: 2.5rem;
                 justify-content: flex-start;
+            }
+
+            .solutions-points {
+                margin-top: 2.5rem;
+                gap: 1rem;
+            }
+
+            .solution-point {
+                padding: 1.5rem 1.3rem;
+                gap: 1rem;
+            }
+
+            .solution-point-num {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+            }
+
+            .solution-point-text {
+                font-size: 1.1rem !important;
             }
 
             .solution-card {
@@ -2148,8 +2230,7 @@
             </button>
             <nav id="mainNav">
                 <a href="portfolio.html">포트폴리오</a>
-                <a href="#ax">AX</a>
-                <a href="#mvp">MVP 개발</a>
+                <a href="ax.html">AX</a>
                 <a href="#contact">문의하기</a>
             </nav>
         </div>
@@ -2239,64 +2320,8 @@
         <!-- 고객 사례 섹션 -->
         <section class="section testimonials-section">
             <div class="section-label">Success Stories</div>
-            <h2 class="section-heading">이런 고민을 하셨던 분들이<br>LEAN AI와 함께 성공했습니다</h2>
-            <p class="section-body">정부지원금을 현명하게 사용하고, 실제 성과를 낸 대표님들의 이야기입니다</p>
-
-            <div class="testimonials-grid">
-                <!-- 사례 카드 1 -->
-                <div class="testimonial-card">
-                    <div class="testimonial-icon">😰</div>
-                    <div class="testimonial-before">
-                        <span class="testimonial-label">Before</span>
-                        <p class="testimonial-text">"초기창업패키지 1억 받았는데<br>개발업체에 다 날렸어요..."</p>
-                    </div>
-                    <div class="testimonial-arrow">→</div>
-                    <div class="testimonial-after">
-                        <span class="testimonial-label success">After</span>
-                        <p class="testimonial-text">"LEAN AI와 5천만원으로 MVP 완성!<br>후속 투자 3억 유치 성공"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <p class="author-name">김** 대표</p>
-                        <p class="author-company">에듀테크 스타트업</p>
-                    </div>
-                </div>
-
-                <!-- 사례 카드 2 -->
-                <div class="testimonial-card">
-                    <div class="testimonial-icon">😓</div>
-                    <div class="testimonial-before">
-                        <span class="testimonial-label">Before</span>
-                        <p class="testimonial-text">"바이브코딩 업체에 맡겼다가<br>결과물도 못 받았습니다"</p>
-                    </div>
-                    <div class="testimonial-arrow">→</div>
-                    <div class="testimonial-after">
-                        <span class="testimonial-label success">After</span>
-                        <p class="testimonial-text">"3개월만에 제대로 된 서비스 런칭<br>현재 MAU 5,000명 돌파!"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <p class="author-name">이** 대표</p>
-                        <p class="author-company">헬스케어 플랫폼</p>
-                    </div>
-                </div>
-
-                <!-- 사례 카드 3 -->
-                <div class="testimonial-card">
-                    <div class="testimonial-icon">💸</div>
-                    <div class="testimonial-before">
-                        <span class="testimonial-label">Before</span>
-                        <p class="testimonial-text">"개발비 2억 달라는데<br>정말 그만큼 필요한가요?"</p>
-                    </div>
-                    <div class="testimonial-arrow">→</div>
-                    <div class="testimonial-after">
-                        <span class="testimonial-label success">After</span>
-                        <p class="testimonial-text">"LEAN AI와 8천만원으로 해결<br>1년 무상 A/S까지 포함!"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <p class="author-name">박** 대표</p>
-                        <p class="author-company">커머스 서비스</p>
-                    </div>
-                </div>
-            </div>
+            <h2 class="section-heading">LEAN AI는 실력으로 승부합니다.</h2>
+            <p class="section-body">실제 사업에서 엑싯까지 경험한 팀입니다.</p>
 
             <!-- 실적 통계 -->
             <div class="stats-container">
@@ -2322,8 +2347,8 @@
         <!-- 포트폴리오 섹션 -->
         <section class="portfolio-section-new">
             <div class="portfolio-intro">
-                <h2 class="portfolio-main-title">LEAN AI가<br>수행한 프로젝트</h2>
-                <p class="portfolio-subtitle">검증된 기술력으로<br>다양한 프로젝트를 성공적으로 수행했습니다</p>
+                <h2 class="portfolio-main-title">LEAN AI의 프로젝트</h2>
+                <p class="portfolio-subtitle">대기업 및 유망 스타트업 협업</p>
             </div>
 
             <div class="portfolio-carousel-wrapper">
@@ -2347,7 +2372,7 @@
                     </div>
                     <div class="portfolio-content">
                         <h3 class="portfolio-title">크레버스</h3>
-                        <p class="portfolio-desc">프로젝트 설명이 들어갈 자리입니다.</p>
+                        <p class="portfolio-desc">교육 시스템 외주개발</p>
                         <span class="portfolio-link">자세히 보기 →</span>
                     </div>
                 </a>
@@ -2388,6 +2413,62 @@
                     </div>
                 </a>
 
+                <!-- 무한 루프용 복제 세트 (스크린리더에서는 숨김) -->
+                <a href="portfolio.html" class="portfolio-card" aria-hidden="true" tabindex="-1">
+                    <div class="portfolio-image">
+                        <img src="logos/microsoft.png" alt="" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Microsoft</h3>
+                        <p class="portfolio-desc">교육/지식 특화 sLLM 구축 플랫폼 구축</p>
+                        <span class="portfolio-link">자세히 보기 →</span>
+                    </div>
+                </a>
+
+                <a href="portfolio.html" class="portfolio-card" aria-hidden="true" tabindex="-1">
+                    <div class="portfolio-image">
+                        <img src="logos/creverse.png" alt="" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">크레버스</h3>
+                        <p class="portfolio-desc">교육 시스템 외주개발</p>
+                        <span class="portfolio-link">자세히 보기 →</span>
+                    </div>
+                </a>
+
+                <a href="portfolio.html" class="portfolio-card" aria-hidden="true" tabindex="-1">
+                    <div class="portfolio-image">
+                        <img src="logos/samsung-sds.png" alt="" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Samsung SDS</h3>
+                        <p class="portfolio-desc">이미지 기반 AI 직무교육</p>
+                        <span class="portfolio-link">자세히 보기 →</span>
+                    </div>
+                </a>
+
+                <a href="portfolio.html" class="portfolio-card" aria-hidden="true" tabindex="-1">
+                    <div class="portfolio-image">
+                        <img src="logos/donga-science.png" alt="" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">동아사이언스</h3>
+                        <p class="portfolio-desc">글로벌 교육과정 맞춤 과학/수학 탐구 콘텐츠 AI 개발</p>
+                        <span class="portfolio-link">자세히 보기 →</span>
+                    </div>
+                </a>
+
+                <a href="portfolio.html" class="portfolio-card" aria-hidden="true" tabindex="-1">
+                    <div class="portfolio-image">
+                        <img src="logos/lchaim.png" alt="" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">르하임 스터디카페</h3>
+                        <p class="portfolio-desc">AI 기반 입시 컨설팅 기술 도입</p>
+                        <span class="portfolio-link">자세히 보기 →</span>
+                    </div>
+                </a>
+
             </div>
             </div>
 
@@ -2400,13 +2481,13 @@
         <section class="section problems-section">
             <div class="section-label">Pain Points</div>
             <h2 class="section-heading">이런 고통을 겪고 계신가요?</h2>
-            <p class="section-body">많은 대표님들이 외주 개발사와<br>일하며 겪는 공통적인 문제들입니다.</p>
+            <p class="section-body">많은 대표님들이 외주 개발사와 일하며<br>겪는 공통적인 문제들입니다.</p>
 
             <div class="problems-grid">
                 <!-- 문제점 카드 1 -->
                 <div class="problem-card">
                     <div class="problem-icon">😤</div>
-                    <h3 class="problem-title">잔금까지 모두 지급했는데,<br>결과물이 안 좋아요</h3>
+                    <h3 class="problem-title">결과물이 안 좋아요</h3>
                     <div class="problem-detail">
                         <ul>
                             <li>약속한 기능이 제대로 구현되지 않음</li>
@@ -2420,7 +2501,7 @@
                 <!-- 문제점 카드 2 -->
                 <div class="problem-card">
                     <div class="problem-icon">😓</div>
-                    <h3 class="problem-title">사업 경험이 없는 개발팀이라<br>답답해요</h3>
+                    <h3 class="problem-title">사업 경험이 없어요</h3>
                     <div class="problem-detail">
                         <ul>
                             <li>시장성과 실용성을 고려하지 않음</li>
@@ -2434,7 +2515,7 @@
                 <!-- 문제점 카드 3 -->
                 <div class="problem-card">
                     <div class="problem-icon">💸</div>
-                    <h3 class="problem-title">계속 추가 비용이<br>들어가요</h3>
+                    <h3 class="problem-title">계속 추가 비용이 들어가요</h3>
                     <div class="problem-detail">
                         <ul>
                             <li>불명확한 초기 견적과 범위</li>
@@ -2448,7 +2529,7 @@
                 <!-- 문제점 카드 4 -->
                 <div class="problem-card">
                     <div class="problem-icon">🐌</div>
-                    <h3 class="problem-title">일처리가<br>너무 느려요</h3>
+                    <h3 class="problem-title">일처리 느려요</h3>
                     <div class="problem-detail">
                         <ul>
                             <li>납기 일정을 수차례 연기</li>
@@ -2471,119 +2552,21 @@
         <section class="section solutions-section">
             <div class="section-label">Solutions</div>
             <h2 class="section-heading">우리의 솔루션</h2>
-            <p class="section-body">LEAN AI는 창업가부터 기업까지, <span class="text-highlight">실전 경험을 바탕으로 한 맞춤형 솔루션을</span> 제공합니다.</p>
+            <p class="section-body">LEAN AI는 창업가부터 기업까지,<br><span class="text-highlight">실전 경험을 바탕으로 한 맞춤형 솔루션</span>을 제공합니다.</p>
 
-            <div class="solutions-container">
-                <!-- 프로덕트 개발 -->
-                <div class="solution-card">
-                    <div class="solution-content">
-                        <h3 class="solution-title">프로덕트 개발</h3>
-                        <p class="solution-desc">창업가의 서비스 구현</p>
-                    </div>
-                    <div class="solution-visual">
-                        <div class="solution-icon">🚀</div>
-                    </div>
+            <div class="solutions-points">
+                <div class="solution-point">
+                    <span class="solution-point-num">1</span>
+                    <p class="solution-point-text">미팅에서 <span class="text-highlight">80% MVP</span>를 보여드립니다.</p>
                 </div>
-
-                <!-- 회사 내 AX -->
-                <div class="solution-card">
-                    <div class="solution-content">
-                        <h3 class="solution-title">회사 내 AX</h3>
-                        <p class="solution-desc">기존 업무에 혁신을 더합니다</p>
-                    </div>
-                    <div class="solution-visual">
-                        <div class="solution-icon">⚡</div>
-                    </div>
+                <div class="solution-point">
+                    <span class="solution-point-num">2</span>
+                    <p class="solution-point-text">실제 <span class="text-highlight">엑싯까지 성공한 팀</span>이 직접 개발을 구축합니다.</p>
                 </div>
-
-                <!-- AX 교육 -->
-                <div class="solution-card">
-                    <div class="solution-content">
-                        <h3 class="solution-title">AX 교육</h3>
-                        <p class="solution-desc">실무에 바로 적용하는 실전 교육</p>
-                    </div>
-                    <div class="solution-visual">
-                        <div class="solution-icon">💡</div>
-                    </div>
+                <div class="solution-point">
+                    <span class="solution-point-num">3</span>
+                    <p class="solution-point-text">실제 <span class="text-highlight">유지 보수</span>를 함께 진행해드립니다.</p>
                 </div>
-            </div>
-        </section>
-
-        <!-- 프로세스 섹션 -->
-        <section class="section process-section">
-            <div class="section-label">How We Work</div>
-            <h2 class="section-heading">LEAN AI만의 특별한 프로세스</h2>
-            <p class="section-body">엑싯 경험을 바탕으로 <span class="text-highlight">좋은 제품을 가진 팀만 선별</span>합니다.<br>선정된 팀에게는 투자 유치까지 지원합니다.</p>
-
-            <div class="process-container">
-                <!-- Step 1 -->
-                <div class="process-step">
-                    <div class="step-number">STEP 1</div>
-                    <div class="step-icon">📋</div>
-                    <h3 class="step-title">사전 설문</h3>
-                    <p class="step-desc">아무나 받지 않습니다.<br>엑싯 경험을 바탕으로 제품 가능성을 평가하고,<br>투자 가치 있는 팀만 선별합니다.</p>
-                    <div class="step-badge exclusive">선별 진행</div>
-                </div>
-
-                <div class="process-arrow">→</div>
-
-                <!-- Step 2 -->
-                <div class="process-step">
-                    <div class="step-number">STEP 2</div>
-                    <div class="step-icon">💬</div>
-                    <h3 class="step-title">상담</h3>
-                    <p class="step-desc">선정된 팀만 상담을 진행합니다.<br>프로젝트 범위, 기술 스택,<br>일정을 상세히 논의합니다.</p>
-                    <div class="step-badge">선정 팀만</div>
-                </div>
-
-                <div class="process-arrow">→</div>
-
-                <!-- Step 3 -->
-                <div class="process-step highlighted">
-                    <div class="step-number">STEP 3</div>
-                    <div class="step-icon">⚡</div>
-                    <h3 class="step-title">1일 내 MVP 껍데기</h3>
-                    <p class="step-desc">상담 후 <strong>단 1일 만에</strong><br>MVP 프로토타입을 제공합니다.<br>빠른 비즈니스 검증이 가능합니다.</p>
-                    <div class="step-badge fast">초고속</div>
-                </div>
-
-                <div class="process-arrow">→</div>
-
-                <!-- Step 4 -->
-                <div class="process-step">
-                    <div class="step-number">STEP 4</div>
-                    <div class="step-icon">✍️</div>
-                    <h3 class="step-title">계약 성사</h3>
-                    <p class="step-desc">투명한 견적서를 제공하고<br>정식 계약을 체결합니다.<br>숨겨진 비용은 없습니다.</p>
-                    <div class="step-badge">투명</div>
-                </div>
-
-                <div class="process-arrow">→</div>
-
-                <!-- Step 5 -->
-                <div class="process-step">
-                    <div class="step-number">STEP 5</div>
-                    <div class="step-icon">⚙️</div>
-                    <h3 class="step-title">개발 진행</h3>
-                    <p class="step-desc">전담 개발자를 배정하고<br>2주 단위로 진행 상황을 공유합니다.<br>언제든 소통 가능합니다.</p>
-                    <div class="step-badge">전담 배정</div>
-                </div>
-
-                <div class="process-arrow">→</div>
-
-                <!-- Step 6 -->
-                <div class="process-step highlighted">
-                    <div class="step-number">STEP 6</div>
-                    <div class="step-icon">🚀</div>
-                    <h3 class="step-title">투자 유치 지원</h3>
-                    <p class="step-desc">좋은 제품을 만든 팀은<br><strong>직접 투자자를 연결</strong>해드립니다.<br>단순 개발이 아닌 진짜 파트너십입니다.</p>
-                    <div class="step-badge exclusive">특별 지원</div>
-                </div>
-            </div>
-
-            <div class="process-cta">
-                <p class="process-cta-text">우리 제품도 선정될 수 있을까요?</p>
-                <a href="#" class="btn btn-primary">사전 설문 시작하기</a>
             </div>
         </section>
 
@@ -2591,7 +2574,7 @@
         <section class="section why-different-section">
             <div class="section-label">Why LEAN AI</div>
             <h2 class="section-heading">LEAN AI가 다른 이유</h2>
-            <p class="section-body">일반 개발팀은 창업 성공 경험이 없습니다.<br>LEAN AI는 <span class="text-highlight">자체 사업을 AX해서 운영중</span>입니다.<br>다른 개발회사와는 다릅니다.</p>
+            <p class="section-body">일반 개발팀은 창업 성공 경험이 없습니다. <br class="m-flow">LEAN AI는 <span class="text-highlight">자체 사업을 AX해서 운영중</span>입니다. <br class="m-flow">다른 개발회사와는 다릅니다.</p>
 
             <div class="why-grid">
                 <!-- USP 카드 1 - 창업부터 엑싯까지 -->
@@ -2599,7 +2582,7 @@
                     <div class="why-image">
                         <img src="usp/창업부터 엑싯까지.png" alt="창업부터 엑싯까지">
                     </div>
-                    <h3 class="why-title">실제 창업부터 엑싯까지<br>경험한 팀</h3>
+                    <h3 class="why-title">실제 창업부터 엑싯까지 <br class="m-flow">경험한 팀</h3>
                     <p class="why-desc">LEAN AI는 실제 창업부터 매각까지 경험한 개발팀이 함께 참여합니다.</p>
                 </div>
 
@@ -2608,7 +2591,7 @@
                     <div class="why-image">
                         <img src="usp/국가가인증한 상.png" alt="국가가인증한 수상내역">
                     </div>
-                    <h3 class="why-title">국가에서 인증하는<br>미친 수상 내역</h3>
+                    <h3 class="why-title">국가에서 인증하는 <br class="m-flow">미친 수상 내역</h3>
                     <p class="why-desc">여러분의 프로젝트는 국가에서 인증한 실력자들이 담당합니다.</p>
                     <a href="portfolio.html#awards" class="why-link">더 알아보기 →</a>
                 </div>
@@ -2631,7 +2614,7 @@
                     <div class="why-image">
                         <img src="usp/SKY 출신.png" alt="SKY 출신 개발팀">
                     </div>
-                    <h3 class="why-title"><span class="highlight-number">SKY</span> 출신<br>개발팀</h3>
+                    <h3 class="why-title"><span class="highlight-number">SKY</span> 출신 <br class="m-flow">개발팀</h3>
                     <p class="why-desc">서울대, 고려대, 연세대, KAIST, POSTECH 출신의 검증된 개발팀이 여러분의 프로젝트를 담당합니다.</p>
                 </div>
             </div>
@@ -2653,7 +2636,17 @@
                     <p class="team-bio">고려대학교 경영학과 졸업<br>잡쇼퍼 창업 및 50억 밸류 매각<br>종합 60억원 정부 지원금 수주</p>
                 </div>
 
-                <!-- 팀원 카드 2 - 백진헌 CTO -->
+                <!-- 팀원 카드 2 - 장세환 CEO -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <div class="image-placeholder">👤</div>
+                    </div>
+                    <h3 class="team-name">장세환</h3>
+                    <p class="team-role">CEO</p>
+                    <p class="team-bio">연세대 토목공학과<br>ATP 창업<br>GRANT AX 채널 운영<br>대기업 강연 다수</p>
+                </div>
+
+                <!-- 팀원 카드 3 - 백진헌 CTO -->
                 <div class="team-card">
                     <div class="team-image">
                         <div class="image-placeholder">👤</div>
@@ -2661,16 +2654,6 @@
                     <h3 class="team-name">백진헌</h3>
                     <p class="team-role">CTO</p>
                     <p class="team-bio">KAIST AI 대학원 석사/박사<br>Microsoft Research · Amazon Alexa AI<br>논문 27편 · 특허 6건 (미국 특허 2건 포함)</p>
-                </div>
-
-                <!-- 팀원 카드 3 - 장세환 CMO -->
-                <div class="team-card">
-                    <div class="team-image">
-                        <div class="image-placeholder">👤</div>
-                    </div>
-                    <h3 class="team-name">장세환</h3>
-                    <p class="team-role">CMO</p>
-                    <p class="team-bio">연세대학교 토목공학과<br>ATP 창업 및 매각 경험<br>AX 컨설팅 경험 多</p>
                 </div>
 
                 <!-- 팀원 카드 4 - 현상우 TECH LEAD -->
@@ -2804,8 +2787,8 @@
         <section class="section government-cta-section">
             <div class="government-cta-card">
                 <div class="cta-badge">정부지원금 팀 특별 지원</div>
-                <h2 class="government-cta-heading">정부지원금, 현명하게 사용하세요</h2>
-                <p class="government-cta-text">창업부터 엑싯까지 경험한 개발팀과 함께라면<br>성공 확률이 달라집니다</p>
+                <h2 class="government-cta-heading">상담 문의하기</h2>
+                <p class="government-cta-text">창업부터 엑싯까지 경험한 개발팀과 함께라면 <br class="m-flow">성공 확률이 달라집니다</p>
 
                 <div class="cta-features">
                     <div class="cta-feature">
@@ -2838,8 +2821,8 @@
             </div>
             <div class="footer-section">
                 <h3 class="footer-title">Contact</h3>
-                <p class="footer-text">이메일: </p>
-                <p class="footer-text">전화: </p>
+                <p class="footer-text">이메일: <a href="mailto:campustrue@gmail.com">campustrue@gmail.com</a></p>
+                <p class="footer-text">전화: <a href="tel:01046818462">010-4681-8462</a></p>
             </div>
             <div class="footer-section">
                 <h3 class="footer-title">Follow Us</h3>
