@@ -1117,11 +1117,18 @@
             height: 160px;
             margin: 0 auto 1.5rem;
             border-radius: 50%;
-            background: #e5e5e5;
+            background: #eef2ff;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+        }
+
+        .team-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .team-name {
@@ -1406,6 +1413,85 @@
             line-height: 1.4;
         }
 
+        /* 언론 보도 섹션 */
+        .press-section {
+            text-align: center;
+        }
+
+        .press-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+
+        .press-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .press-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(6, 39, 158, 0.12);
+            border-color: rgba(6, 39, 158, 0.3);
+        }
+
+        .press-outlet {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #06279E;
+            background: rgba(6, 39, 158, 0.08);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 1.2rem;
+        }
+
+        .press-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.2rem;
+            flex: 1;
+        }
+
+        .press-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .press-date {
+            font-size: 0.9rem;
+            color: #8a94a6;
+            font-weight: 500;
+        }
+
+        .press-link {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #06279E;
+            transition: transform 0.2s ease;
+        }
+
+        .press-card:hover .press-link {
+            transform: translateX(4px);
+        }
+
         /* FAQ 섹션 */
         .faq-section {
             padding: 6rem 5vw;
@@ -1523,9 +1609,9 @@
         }
 
         .government-cta-heading {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 900;
-            margin-bottom: 1rem;
+            font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
             letter-spacing: -0.02em;
         }
 
@@ -2125,6 +2211,21 @@
                 font-size: 0.85rem !important;
             }
 
+            /* 언론 보도 섹션 */
+            .press-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-top: 2.5rem;
+            }
+
+            .press-card {
+                padding: 1.5rem;
+            }
+
+            .press-title {
+                font-size: 1.05rem !important;
+            }
+
             /* FAQ 섹션 */
             .faq-section {
                 padding: 4rem 5vw;
@@ -2159,7 +2260,7 @@
             }
 
             .government-cta-heading {
-                font-size: 1.8rem !important;
+                font-size: 1.35rem !important;
             }
 
             .government-cta-text {
@@ -2230,8 +2331,7 @@
             </button>
             <nav id="mainNav">
                 <a href="portfolio.html">포트폴리오</a>
-                <a href="ax.html">AX</a>
-                <a href="#contact">문의하기</a>
+                <a href="https://tally.so/r/rjBMBX" target="_blank" rel="noopener noreferrer">문의하기</a>
             </nav>
         </div>
     </header>
@@ -2244,13 +2344,13 @@
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
-            <div class="hero-label">큰 돈 내고 개발 외주 맡기기 불안하셨죠?</div>
-            <h1 class="hero-heading">빅테크와 협업한 개발팀과<br>비즈니스를 시작해보세요</h1>
-            <p class="hero-subheading">진짜 글로벌 파트너와 함께 시작하세요</p>
+            <div class="hero-label">아이디어는 있는데, 개발이 막막한 사업가님께</div>
+            <h1 class="hero-heading">사업가의 비즈니스를,<br>직접 서비스로 개발해드립니다</h1>
+            <p class="hero-subheading">빅테크와 협업한 개발팀이 당신의 사업을 코드로 만듭니다</p>
 
             <div class="cta-buttons">
-                <a href="#" class="btn btn-primary">맞춤형 견적 받기</a>
-                <a href="portfolio.html" class="btn btn-secondary">더 알아보기</a>
+                <a href="https://tally.so/r/rjBMBX" target="_blank" rel="noopener noreferrer" class="btn btn-primary">내 사업 개발 상담받기</a>
+                <a href="https://tally.so/r/rjBMBX" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">더 알아보기</a>
             </div>
         </div>
 
@@ -2321,7 +2421,7 @@
         <section class="section testimonials-section">
             <div class="section-label">Success Stories</div>
             <h2 class="section-heading">LEAN AI는 실력으로 승부합니다.</h2>
-            <p class="section-body">실제 사업에서 엑싯까지 경험한 팀입니다.</p>
+            <p class="section-body">사업가의 입장을 아는, 실제 사업에서 엑싯까지 경험한 팀입니다.</p>
 
             <!-- 실적 통계 -->
             <div class="stats-container">
@@ -2544,7 +2644,7 @@
             <!-- 해결책 CTA -->
             <div class="problems-cta">
                 <p class="problems-cta-text">이제 이런 고통에서 벗어나세요</p>
-                <a href="#" class="btn btn-primary">맞춤형 견적 받기</a>
+                <a href="https://tally.so/r/rjBMBX" target="_blank" rel="noopener noreferrer" class="btn btn-primary">내 사업 개발 상담받기</a>
             </div>
         </section>
 
@@ -2552,7 +2652,7 @@
         <section class="section solutions-section">
             <div class="section-label">Solutions</div>
             <h2 class="section-heading">우리의 솔루션</h2>
-            <p class="section-body">LEAN AI는 창업가부터 기업까지,<br><span class="text-highlight">실전 경험을 바탕으로 한 맞춤형 솔루션</span>을 제공합니다.</p>
+            <p class="section-body">아이디어 단계의 사업가부터 성장 중인 기업까지,<br><span class="text-highlight">실전 경험으로 당신의 사업에 꼭 맞는 서비스</span>를 개발해드립니다.</p>
 
             <div class="solutions-points">
                 <div class="solution-point">
@@ -2620,6 +2720,55 @@
             </div>
         </section>
 
+        <!-- 언론 보도 섹션 -->
+        <section class="section press-section">
+            <div class="section-label">Press</div>
+            <h2 class="section-heading">언론 속 LEAN AI</h2>
+            <p class="section-body">다양한 매체에서 LEAN AI를 주목하고 있습니다.</p>
+
+            <div class="press-grid">
+                <!-- 기사 1 -->
+                <a href="https://www.thebigdata.co.kr/view.php?ud=2025010812454889726cf2d78c68_23" target="_blank" rel="noopener noreferrer" class="press-card">
+                    <span class="press-outlet">빅데이터뉴스</span>
+                    <h3 class="press-title">린에이아이, 5년 연속 데이터바우처 공급기업 선정</h3>
+                    <div class="press-meta">
+                        <span class="press-date">2025.01.08</span>
+                        <span class="press-link">기사 보기 →</span>
+                    </div>
+                </a>
+
+                <!-- 기사 2 -->
+                <a href="https://www.mk.co.kr/news/economy/11195419" target="_blank" rel="noopener noreferrer" class="press-card">
+                    <span class="press-outlet">매일경제</span>
+                    <h3 class="press-title">매일경제에 소개된 린에이아이</h3>
+                    <div class="press-meta">
+                        <span class="press-date"></span>
+                        <span class="press-link">기사 보기 →</span>
+                    </div>
+                </a>
+
+                <!-- 기사 3 -->
+                <a href="https://www.etnews.com/20240924000231" target="_blank" rel="noopener noreferrer" class="press-card">
+                    <span class="press-outlet">전자신문</span>
+                    <h3 class="press-title">린에이아이, 한국MS·중기부 ‘마중 프로그램’ 선정</h3>
+                    <div class="press-meta">
+                        <span class="press-date">2024.09.24</span>
+                        <span class="press-link">기사 보기 →</span>
+                    </div>
+                </a>
+
+                <!-- 기사 4 -->
+                <a href="https://www.thebigdata.co.kr/view.php?ud=2024081317185739339aeda69934_23" target="_blank" rel="noopener noreferrer" class="press-card">
+                    <span class="press-outlet">빅데이터뉴스</span>
+                    <h3 class="press-title">린에이아이–동아사이언스, 과학·수학 교육 AI DT 사업 업무협약 체결</h3>
+                    <div class="press-meta">
+                        <span class="press-date">2024.08.14</span>
+                        <span class="press-link">기사 보기 →</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
         <!-- 팀 소개 섹션 -->
         <section class="section team-section">
             <div class="section-label">Team</div>
@@ -2629,7 +2778,7 @@
                 <!-- 팀원 카드 1 - 권기원 CEO -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Kwon-Kiwon&amp;backgroundColor=eef2ff" alt="권기원" loading="lazy">
                     </div>
                     <h3 class="team-name">권기원</h3>
                     <p class="team-role">CEO</p>
@@ -2639,7 +2788,7 @@
                 <!-- 팀원 카드 2 - 장세환 CEO -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Jang-Sehwan&amp;backgroundColor=eef2ff" alt="장세환" loading="lazy">
                     </div>
                     <h3 class="team-name">장세환</h3>
                     <p class="team-role">CEO</p>
@@ -2649,7 +2798,7 @@
                 <!-- 팀원 카드 3 - 백진헌 CTO -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Baek-Jinheon&amp;backgroundColor=eef2ff" alt="백진헌" loading="lazy">
                     </div>
                     <h3 class="team-name">백진헌</h3>
                     <p class="team-role">CTO</p>
@@ -2659,7 +2808,7 @@
                 <!-- 팀원 카드 4 - 현상우 TECH LEAD -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Hyun-Sangwoo&amp;backgroundColor=eef2ff" alt="현상우" loading="lazy">
                     </div>
                     <h3 class="team-name">현상우</h3>
                     <p class="team-role">Tech Lead</p>
@@ -2669,7 +2818,7 @@
                 <!-- 팀원 카드 5 - 이동현 FULL STACK -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Lee-Donghyun&amp;backgroundColor=eef2ff" alt="이동현" loading="lazy">
                     </div>
                     <h3 class="team-name">이동현</h3>
                     <p class="team-role">Full Stack Engineer</p>
@@ -2679,7 +2828,7 @@
                 <!-- 팀원 카드 6 - 백승철 FULL STACK -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Baek-Seungchul&amp;backgroundColor=eef2ff" alt="백승철" loading="lazy">
                     </div>
                     <h3 class="team-name">백승철</h3>
                     <p class="team-role">Full Stack Engineer</p>
@@ -2689,7 +2838,7 @@
                 <!-- 팀원 카드 7 - 김래현 R&D -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Kim-Raehyun&amp;backgroundColor=eef2ff" alt="김래현" loading="lazy">
                     </div>
                     <h3 class="team-name">김래현</h3>
                     <p class="team-role">R&D 연구소</p>
@@ -2699,7 +2848,7 @@
                 <!-- 팀원 카드 8 - 김가현 AI/백엔드 -->
                 <div class="team-card">
                     <div class="team-image">
-                        <div class="image-placeholder">👤</div>
+                        <img class="team-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Kim-Gahyun&amp;backgroundColor=eef2ff" alt="김가현" loading="lazy">
                     </div>
                     <h3 class="team-name">김가현</h3>
                     <p class="team-role">AI/Backend Engineer</p>
@@ -2712,7 +2861,7 @@
         <section class="section faq-section">
             <div class="section-label">FAQ</div>
             <h2 class="section-heading">자주 묻는 질문</h2>
-            <p class="section-body">외주 개발에 대한 궁금증을 해결해드립니다</p>
+            <p class="section-body">외주개발, AX에 대한 궁금증을 해결해드립니다.</p>
 
             <div class="faq-container">
                 <!-- FAQ 아이템 1 -->
@@ -2722,7 +2871,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>절대 아닙니다. 프로젝트 규모에 따라 다르지만, 대부분의 MVP는 5천만원~1억 이내로 충분히 개발 가능합니다. LEAN AI는 투명한 견적 산정으로 불필요한 비용을 제거하고, 정부지원금을 효율적으로 사용할 수 있도록 도와드립니다.</p>
+                        <p>개발비는 프로젝트 규모와 범위에 따라 300만원대부터 억대까지 매우 다양합니다. 무조건 비싸다고 좋은 것도, 싸다고 나쁜 것도 아닙니다. LEAN AI는 투명한 견적 산정으로 꼭 필요한 범위만 제안드려, 예산에 맞는 최적의 개발을 도와드립니다.</p>
                     </div>
                 </div>
 
@@ -2755,7 +2904,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>프로젝트 완료 후 1년간 무상 A/S를 제공합니다. 버그 수정, 간단한 기능 개선, 서버 모니터링 등을 포함하며, 긴급 상황 시 24시간 내 대응합니다. 운영 중 발생하는 문제에 대해서도 책임지고 해결해드립니다.</p>
+                        <p>개발 완료 후에는 월 단위 유지보수 계약을 통해 안정적으로 운영해드립니다. 매월 유지보수비를 받고 버그 수정, 기능 개선, 서버 모니터링 등을 지속적으로 관리하며, 운영 중 발생하는 문제도 책임지고 해결해드립니다.</p>
                     </div>
                 </div>
 
@@ -2766,7 +2915,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>MVP(최소기능제품) 기준 평균 2-3개월이 소요됩니다. 프로젝트 규모와 복잡도에 따라 달라지며, 첫 미팅에서 정확한 일정을 안내해드립니다. 정부지원금 과제의 경우 지원금 집행 일정에 맞춰 유연하게 조정 가능합니다.</p>
+                        <p>프로젝트 기간은 규모와 상황에 따라 다르지만, 보통 한 스프린트(약 2주) 단위로 개발을 진행합니다. 핵심 기능부터 빠르게 만들어 보여드리고, 스프린트를 반복하며 완성도를 높여갑니다.</p>
                     </div>
                 </div>
 
@@ -2783,30 +2932,11 @@
             </div>
         </section>
 
-        <!-- 정부지원금 특화 CTA 섹션 -->
+        <!-- 하단 CTA 섹션 -->
         <section class="section government-cta-section">
             <div class="government-cta-card">
-                <div class="cta-badge">정부지원금 팀 특별 지원</div>
-                <h2 class="government-cta-heading">상담 문의하기</h2>
-                <p class="government-cta-text">창업부터 엑싯까지 경험한 개발팀과 함께라면 <br class="m-flow">성공 확률이 달라집니다</p>
-
-                <div class="cta-features">
-                    <div class="cta-feature">
-                        <span class="feature-icon">✓</span>
-                        <span>투명한 견적 산정</span>
-                    </div>
-                    <div class="cta-feature">
-                        <span class="feature-icon">✓</span>
-                        <span>1년 무상 A/S</span>
-                    </div>
-                    <div class="cta-feature">
-                        <span class="feature-icon">✓</span>
-                        <span>정부과제 경험 다수</span>
-                    </div>
-                </div>
-
-                <a href="#" class="btn btn-primary btn-large">무료 상담 신청하기</a>
-                <p class="cta-note">이달 2팀 한정 무료 컨설팅 진행중</p>
+                <h2 class="government-cta-heading">당신의 사업, 검증된 개발팀과 시작하세요</h2>
+                <a href="https://tally.so/r/rjBMBX" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">내 사업 개발 상담받기</a>
             </div>
         </section>
 
@@ -2827,8 +2957,7 @@
             <div class="footer-section">
                 <h3 class="footer-title">Follow Us</h3>
                 <div class="social-links">
-                    <a href="#" class="social-link">YouTube</a>
-                    <a href="#" class="social-link">Instagram</a>
+                    <a href="https://www.youtube.com/@ai_grant_truecampus/videos" target="_blank" rel="noopener noreferrer" class="social-link">YouTube</a>
                 </div>
             </div>
         </div>

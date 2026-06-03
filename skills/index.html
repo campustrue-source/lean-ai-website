@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DermAqua | Clinical Poetry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#003358",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9fe",
+                        "on-surface": "#191c1f",
+                        "accent": "#006971",
+                        "zinc-950": "#09090b",
+                        "zinc-900": "#18181b",
+                        "zinc-800": "#27272a",
+                    },
+                    fontFamily: {
+                        "headline": ["Pretendard", "Manrope", "sans-serif"],
+                        "body": ["Pretendard", "Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: #09090b; 
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 150px 150px;
+            color: #f9f9fe;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.035;
+            z-index: 9999;
+        }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24; }
+        .stagger-grid > div:nth-child(even) { margin-top: 4rem; }
+        .editorial-img { filter: grayscale(10%) contrast(105%); }
+    </style>
+</head>
+<body class="selection:bg-accent/30 selection:text-white">
+<div class="grain-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-zinc-950/80 backdrop-blur-2xl border-b border-white/5">
+<div class="flex justify-between items-center px-6 py-5 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-2xl" data-icon="water_drop">water_drop</span>
+<span class="text-xl font-bold text-white tracking-tighter">DermAqua</span>
+</div>
+<nav class="hidden md:flex gap-16 items-center">
+<a class="text-white/60 text-sm font-medium hover:text-white transition-colors tracking-widest uppercase" href="#">Data</a>
+<a class="text-white/60 text-sm font-medium hover:text-white transition-colors tracking-widest uppercase" href="#">Philosophy</a>
+<button class="bg-white text-zinc-950 px-8 py-2.5 rounded-full text-xs font-bold tracking-widest hover:bg-accent hover:text-white active:scale-95 transition-all">RESERVE</button>
+</nav>
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<main class="pt-24">
+<!-- Hero Section: Asymmetric Editorial -->
+<section class="relative min-h-[90vh] flex items-center px-6 md:px-12 overflow-hidden border-b border-white/5">
+<div class="max-w-screen-2xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-end pb-24">
+<div class="md:col-span-8 z-10">
+<span class="inline-block text-accent font-bold tracking-[0.4em] text-[10px] mb-8 uppercase">Clinical Poetry — No. 01</span>
+<h1 class="text-[clamp(3.5rem,10vw,8.5rem)] font-bold text-white tracking-[-0.04em] leading-[0.95] mb-12">
+                        건조함이 남긴 <br/>흉터를 지우는 침묵.
+                    </h1>
+<div class="flex flex-col md:flex-row gap-12 items-start">
+<p class="text-xl text-white/50 leading-relaxed max-w-md font-light">
+                            이소티논 복용 후 찾아오는 피부의 극심한 가뭄. <br/>
+                            우리는 단순한 보습이 아닌, 세포 사이의 빈틈을 메우는 <br/>
+                            의학적 정교함으로 당신의 일상을 회복합니다.
+                        </p>
+<button class="group relative bg-white text-zinc-950 px-10 py-5 rounded-full font-bold text-sm tracking-widest uppercase overflow-hidden active:scale-95 transition-all">
+<span class="relative z-10">Experience Now</span>
+<div class="absolute inset-0 bg-accent translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+</button>
+</div>
+</div>
+<div class="md:col-span-4 relative self-start">
+<div class="aspect-[4/5] overflow-hidden bg-zinc-900 border border-white/5">
+<img alt="Premium Serum" class="w-full h-full object-cover editorial-img scale-110 -rotate-3 hover:rotate-0 hover:scale-100 transition-all duration-1000 origin-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGyQL0R8mEHjGj8oGR_yWYcDwRMX072gO6Jvzr_Is7vuty_0Ex-We5ch3_4j1LX4GJCiiILZejQHPAU_6Cx65_nVyjDn7BI7tV6Ipy1Dc8UhccpAJadrWH42Amna0j73B2m8TSqJektqpKgKcYKrCQFmISlB2rguhu_Egnn9C1Hjkst-f2-h_KZ1zDxUThCfSnJaDoFXfaGgiUHP6lDJtp0w7ZqmasIdF3XRV-ageiuXmKlS5ApyxNQP-wZ18OM9kXgljoKfudiQs"/>
+</div>
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-accent/10 blur-[120px] rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Pain Point: The Grid Breakdown -->
+<section class="py-40 px-6 md:px-12 bg-zinc-950 border-b border-white/5">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-32 gap-8">
+<h2 class="text-4xl md:text-6xl font-bold text-white tracking-tight leading-none">
+                        당신의 피부는 지금 <br/>숨죽여 울고 있습니다.
+                    </h2>
+<p class="text-white/40 text-lg max-w-xs border-l border-accent/30 pl-6">손상된 장벽은 더 이상 외부 자극을 막아내지 못합니다.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-y-24 gap-x-12 stagger-grid">
+<!-- Point 1 -->
+<div class="group border-t border-white/10 pt-12">
+<div class="mb-12 overflow-hidden bg-zinc-900 aspect-[16/10]">
+<img alt="Cracked Skin" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAX_dgPZEOI8e_H12jm9_Oo1VOadqQaEnE3qABcr7cJyBJfIXU9AkDiCywUPeEeoK6-dfikNze0kwr_GUNXXQWMVAG0Lq_83QnQhZzUEv60vP_ycfV8eySVar_KoiSbo33rUxISSsiE6mK2povoU1xijuBGqu0qElCXN4u-IR5j0-PwdRE3fcvhMkLNsaJvI4NwErzmNV-1sKlLF1xiuU0X1oqfdoObMmNOMr4As098MehDtFqeenC1X6cVTG5y0WHsGSFoed8YdM"/>
+</div>
+<span class="text-accent font-bold text-xs tracking-widest mb-4 block">01 / DESSICATION</span>
+<h3 class="text-2xl font-bold text-white mb-6">깊은 속당김의 역설</h3>
+<p class="text-white/40 leading-relaxed font-light">피부 표면은 피지로 번들거릴지라도, 진피층은 수분 고갈로 인해 미세한 균열이 발생하고 있습니다.</p>
+</div>
+<!-- Point 2 -->
+<div class="group border-t border-white/10 pt-12">
+<div class="mb-12 overflow-hidden bg-zinc-900 aspect-[16/10]">
+<img alt="Fragile" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVvYybDRJb_rUNP0ssw7TsNHI6FM9AvZBWjoBvJfiB5CDgwJVOAocxQBkNGgN46VzisycyufCl9vliNLhjhTYR97SWT9CNRnu5fQYnADcbqxz5V2vhoMVPUnjHtITW1wyV7Yi7MjE6UWH36AINGoqWuCYNraHy6LX00QcLtepnHWVywrjUvbmkdSkxYdpJfphFlO6b5eGEdCaI2FYg3tbz-bzk8ZaF87UAwFeNB1gongIQJzsTc0Q-tgAtD2mK5EzmZeN4ulKtxlQ"/>
+</div>
+<span class="text-accent font-bold text-xs tracking-widest mb-4 block">02 / FRAGILITY</span>
+<h3 class="text-2xl font-bold text-white mb-6">붕괴된 방어 기제</h3>
+<p class="text-white/40 leading-relaxed font-light">작은 접촉조차 자극이 되는 예민함. 각질층의 수소 결합이 약해지며 장벽은 그 기능을 상실했습니다.</p>
+</div>
+<!-- Point 3 -->
+<div class="group border-t border-white/10 pt-12">
+<div class="mb-12 overflow-hidden bg-zinc-900 aspect-[16/10]">
+<img alt="Flakes" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTDBZofTxCPANQbxkkIDlRCsrzxazMeQkYy7DwkrGfqwTdKfP-C_SzQZumJVSSNXV4hBHoEy8OOk4_x7SFt0aXeFzlGVumbWAMu-qSvXi9cuLWIVDkBu0uS8TPAYEDavQo-z0IKk48SjZCy0oA6sbLwCO8Vhk-8e_lk-KcRFAdPnXPS4HsIui-iR-WqresFMgxcMYEs62pLQqmaN_PfaDvDB8aFg6ERP1lfmZCwWRbQsIjMtSiOiEpQVU7GDD7g1Pr0ck21aR_Nz0"/>
+</div>
+<span class="text-accent font-bold text-xs tracking-widest mb-4 block">03 / TURNOVER</span>
+<h3 class="text-2xl font-bold text-white mb-6">불규칙한 탈락의 반복</h3>
+<p class="text-white/40 leading-relaxed font-light">비정상적인 각질 탈락 주기는 피부결을 거칠게 만들고, 어떠한 메이크업도 허용하지 않는 난공불락의 상태가 됩니다.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Solution: Technical Visuals -->
+<section class="py-40 px-6 md:px-12 bg-zinc-900 overflow-hidden">
+<div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-24 items-center">
+<div class="w-full md:w-1/2 relative group">
+<div class="absolute -inset-4 bg-accent/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+<img alt="Hyaluronic Texture" class="relative w-full aspect-[4/5] object-cover editorial-img grayscale hover:grayscale-0 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGJmHa5Ee2iE5tWVUEUkdtLW4Avu3W8xR981DZqHv1MCQrhsH9IbbjRXUt-p9Ktsy5hO52j6_3fk-0OTeYIDUwMhWuRr9UGKmfNjEUK4V--2HPpjxYTwnPWyoT3HQqyhX7zEAAdlNlUqNDbM9VGfEzhz-SmpnjKoklulX6BI0mmT5RLkBgRefh36MIEtrcLTphGcBsiuwyfNyl-05E6BR92rLqD6MXLjWLL6YQgC5AbjsShy4pVj5H0h5ntDEI9XSEKrDP8Dq11w0"/>
+<div class="absolute bottom-12 right-12 bg-white/10 backdrop-blur-xl p-8 border border-white/10">
+<p class="text-white font-bold text-3xl">10.0%</p>
+<p class="text-white/40 text-[10px] tracking-widest uppercase">Purity Standard</p>
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<h2 class="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-[0.9] mb-12">히알루론산의 농도를 <br/>재정의하다.</h2>
+<p class="text-xl text-white/50 leading-relaxed mb-16 font-light">
+                        단순한 배합이 아닌 물리적 한계에 대한 도전입니다. <br/>
+                        DermAqua는 고농축 분자의 엉킴 현상을 독자적인 공법으로 해결하여, 
+                        10%라는 유례없는 고함량을 피부 속까지 온전히 전달합니다.
+                    </p>
+<div class="space-y-12">
+<div class="flex gap-8 group">
+<span class="text-accent font-bold text-lg mt-1 group-hover:translate-x-2 transition-transform italic">01</span>
+<div class="border-l border-white/10 pl-8">
+<h4 class="text-white font-bold text-xl mb-3">Multi-Layer Penetration</h4>
+<p class="text-sm text-white/40 leading-relaxed">초저분자부터 고분자까지 7중 레이어링 시스템으로 표피와 진피 전 층에 수분을 잠금처리합니다.</p>
+</div>
+</div>
+<div class="flex gap-8 group">
+<span class="text-accent font-bold text-lg mt-1 group-hover:translate-x-2 transition-transform italic">02</span>
+<div class="border-l border-white/10 pl-8">
+<h4 class="text-white font-bold text-xl mb-3">Hydra-Lock Matrix</h4>
+<p class="text-sm text-white/40 leading-relaxed">분자 간의 수소 결합을 강화하여 외부 환경에 의한 증발을 98.7% 차단하는 마이크로 필름을 형성합니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Comparison Table: Minimalist -->
+<section class="py-40 px-6 md:px-12 bg-zinc-950">
+<div class="max-w-4xl mx-auto">
+<div class="text-left mb-24 border-b border-white/5 pb-12">
+<h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4 italic">The Evidence.</h2>
+<p class="text-white/30 text-lg uppercase tracking-[0.2em] text-xs">수치는 타협하지 않는 품질의 증거입니다.</p>
+</div>
+<div class="space-y-0">
+<div class="grid grid-cols-2 py-8 border-b border-white/5 items-center">
+<div class="text-white/40 text-xs font-bold uppercase tracking-widest">Component</div>
+<div class="grid grid-cols-2">
+<div class="text-accent text-center font-bold text-xs uppercase">DermAqua</div>
+<div class="text-white/20 text-center text-xs uppercase">Standard</div>
+</div>
+</div>
+<!-- Row 1 -->
+<div class="grid grid-cols-2 py-10 border-b border-white/5 items-center group hover:bg-white/[0.02] transition-colors">
+<div class="text-white font-medium text-lg">Hyaluronic Acid Content</div>
+<div class="grid grid-cols-2 items-center">
+<div class="text-white text-center font-bold text-xl tracking-tight">100,000 ppm</div>
+<div class="text-white/20 text-center text-sm">~1,000 ppm</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-2 py-10 border-b border-white/5 items-center group hover:bg-white/[0.02] transition-colors">
+<div class="text-white font-medium text-lg">Active Formula Ratio</div>
+<div class="grid grid-cols-2 items-center">
+<div class="text-white text-center font-bold text-xl tracking-tight">94% Pure</div>
+<div class="text-white/20 text-center text-sm">~12% Active</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-2 py-10 border-b border-white/5 items-center group hover:bg-white/[0.02] transition-colors">
+<div class="text-white font-medium text-lg">Hydration Retention</div>
+<div class="grid grid-cols-2 items-center">
+<div class="text-white text-center font-bold text-xl tracking-tight">24h+ Certified</div>
+<div class="text-white/20 text-center text-sm">&lt;4h Avg</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-2 py-10 border-b border-white/5 items-center group hover:bg-white/[0.02] transition-colors">
+<div class="text-white font-medium text-lg">Irritation Index</div>
+<div class="grid grid-cols-2 items-center">
+<div class="text-white text-center font-bold text-xl tracking-tight">0.00 (Zero)</div>
+<div class="text-white/20 text-center text-sm">0.12 (Normal)</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section: Immersion -->
+<section class="py-40 px-6 md:px-12 bg-zinc-900 border-t border-white/5">
+<div class="max-w-6xl mx-auto relative group">
+<div class="absolute inset-0 bg-accent/10 blur-[150px] opacity-30"></div>
+<div class="relative text-center py-24 px-6 border border-white/5">
+<span class="inline-block text-accent font-bold tracking-[0.3em] text-[10px] mb-12 uppercase">Private Early Access</span>
+<h2 class="text-5xl md:text-8xl font-bold text-white mb-16 tracking-tighter leading-none">
+                        50% Off <br/> <span class="text-white/30 italic">Pre-Order Benefit</span>
+</h2>
+<p class="text-white/40 text-lg mb-16 max-w-lg mx-auto font-light leading-relaxed">
+                        가장 먼저 DermAqua의 정밀한 수분을 경험할 수 있는 단 한 번의 기회. <br/>
+                        한정된 수량으로 제공되는 얼리버드 혜택을 놓치지 마세요.
+                    </p>
+<button class="bg-white text-zinc-950 px-16 py-6 rounded-none font-black text-sm tracking-[0.2em] uppercase hover:bg-accent hover:text-white transition-all active:scale-95">
+                        GET PRIORITY ACCESS
+                    </button>
+<p class="mt-12 text-white/20 text-[10px] uppercase tracking-widest font-bold">Limited to first 500 applicants</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="pt-40 pb-20 px-6 md:px-12 bg-zinc-950 border-t border-white/5">
+<div class="max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
+<div class="md:col-span-4">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-white text-xl" data-icon="water_drop">water_drop</span>
+<span class="text-lg font-bold text-white tracking-tighter uppercase">DermAqua</span>
+</div>
+<p class="text-white/30 text-sm leading-relaxed max-w-xs">
+                        피부 과학의 정밀함과 감각적 조화. <br/>
+                        모든 성분은 임상 데이터를 기반으로 투명하게 공개됩니다.
+                    </p>
+</div>
+<div class="md:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<h5 class="text-white text-[10px] font-bold tracking-widest uppercase mb-6">Science</h5>
+<a class="block text-white/30 text-sm hover:text-white transition-colors" href="#">Clinical Data</a>
+<a class="block text-white/30 text-sm hover:text-white transition-colors" href="#">Ingredients</a>
+</div>
+<div class="space-y-4">
+<h5 class="text-white text-[10px] font-bold tracking-widest uppercase mb-6">Company</h5>
+<a class="block text-white/30 text-sm hover:text-white transition-colors" href="#">Philosophy</a>
+<a class="block text-white/30 text-sm hover:text-white transition-colors" href="#">Contact</a>
+</div>
+<div class="space-y-4">
+<h5 class="text-white text-[10px] font-bold tracking-widest uppercase mb-6">Legal</h5>
+<a class="block text-white/30 text-sm hover:text-white transition-colors" href="#">Privacy</a>
+<a class="block text-white/30 text-sm hover:text-white transition-colors" href="#">Terms</a>
+</div>
+</div>
+</div>
+<div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+<p class="text-white/20 text-[10px] font-bold tracking-widest uppercase">© 2024 DermAqua Clinical Poetry.</p>
+<div class="flex gap-8">
+<a class="text-white/20 hover:text-accent transition-colors" href="#">Instagram</a>
+<a class="text-white/20 hover:text-accent transition-colors" href="#">Twitter</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-6 left-6 right-6 z-50 bg-white/10 backdrop-blur-3xl border border-white/10 flex justify-around items-center px-4 py-3 rounded-full shadow-2xl">
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="science">science</span>
+<span class="text-[9px] font-bold uppercase tracking-widest mt-1">Data</span>
+</a>
+<a class="flex items-center justify-center bg-white text-zinc-950 rounded-full px-8 py-3 active:scale-95 transition-all shadow-xl" href="#">
+<span class="text-[10px] font-black uppercase tracking-widest">Reserve</span>
+</a>
+</nav>
+</body></html>
